@@ -1,0 +1,50 @@
+<div class="page-container">
+  <div class="page-header">
+    <h2>Register for a Course</h2>
+  </div>
+
+  <mat-card class="form-card">
+    <mat-card-content>
+      <div *ngIf="success" class="success-banner">
+        <mat-icon>check_circle</mat-icon> Enrollment successful! A mock SMS notification has been sent.
+      </div>
+      <div *ngIf="errorMsg" class="error-banner">
+        <mat-icon>error</mat-icon> {{ errorMsg }}
+      </div>
+
+      <form [formGroup]="form" (ngSubmit)="submit()">
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Student Name</mat-label>
+          <input matInput formControlName="studentName" placeholder="Enter full name">
+          <mat-icon matPrefix>person</mat-icon>
+          <mat-error *ngIf="form.get('studentName')?.hasError('required')">Name is required</mat-error>
+          <mat-error *ngIf="form.get('studentName')?.hasError('minlength')">Name too short</mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Semester</mat-label>
+          <mat-select formControlName="semester">
+            <mat-option *ngFor="let s of semesters" [value]="s">{{ s }}</mat-option>
+          </mat-select>
+          <mat-icon matPrefix>calendar_today</mat-icon>
+          <mat-error *ngIf="form.get('semester')?.hasError('required')">Semester is required</mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Select Course</mat-label>
+          <mat-select formControlName="courseId">
+            <mat-option *ngFor="let c of filteredCourses" [value]="c.courseId" [disabled]="isFull(c)">
+              {{ c.title }} — {{ c.credits }} credits {{ getAvailableSeats(c) }}
+            </mat-option>
+          </mat-select>
+          <mat-icon matPrefix>book</mat-icon>
+          <mat-error *ngIf="form.get('courseId')?.hasError('required')">Please select a course</mat-error>
+        </mat-form-field>
+
+        <button mat-raised-button color="primary" type="submit" [disabled]="form.invalid" class="submit-btn">
+          <mat-icon>how_to_reg</mat-icon> Enroll Now
+        </button>
+      </form>
+    </mat-card-content>
+  </mat-card>
+</div>

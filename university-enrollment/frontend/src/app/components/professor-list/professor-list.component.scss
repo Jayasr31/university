@@ -1,0 +1,6 @@
+.page-container { padding: 24px; }
+.page-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; }
+.form-card { padding: 16px; margin-bottom: 24px; form { display: flex; flex-direction: column; gap: 16px; } }
+.form-actions { display: flex; gap: 8px; justify-content: flex-end; }
+.full-width { width: 100%; }
+.empty-state { padding: 24px; text-align: center; color: #666; }

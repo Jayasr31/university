@@ -1,0 +1,11 @@
+.page-container { padding: 24px; }
+.page-header { display: flex; align-items: center; gap: 16px; margin-bottom: 24px; }
+.count-badge { background: #e3f2fd; color: #1565c0; padding: 4px 12px; border-radius: 12px; font-size: 13px; }
+.filter-card { margin-bottom: 24px; padding: 8px;
+  .filter-form { display: flex; gap: 16px; align-items: center; flex-wrap: wrap;
+    mat-form-field { flex: 1; min-width: 180px; }
+  }
+}
+.full-width { width: 100%; }
+.empty-state { padding: 24px; text-align: center; color: #666; }
+.semester-chip { background: #f3e5f5; color: #6a1b9a; padding: 3px 10px; border-radius: 10px; font-size: 12px; }

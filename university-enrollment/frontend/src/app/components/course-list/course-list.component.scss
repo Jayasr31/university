@@ -1,0 +1,15 @@
+.page-container { padding: 24px; }
+.page-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; }
+.form-card { padding: 16px; margin-bottom: 24px;
+  form { display: flex; flex-direction: column; gap: 16px; }
+  .row { display: flex; gap: 16px; mat-form-field { flex: 1; } }
+}
+.form-actions { display: flex; gap: 8px; justify-content: flex-end; }
+.full-width { width: 100%; }
+.empty-state { padding: 24px; text-align: center; color: #666; }
+.badge {
+  padding: 4px 10px; border-radius: 12px; font-size: 12px; font-weight: 600;
+  &.primary { background: #e3f2fd; color: #1565c0; }
+  &.accent  { background: #fff3e0; color: #e65100; }
+  &.warn    { background: #ffebee; color: #c62828; }
+}

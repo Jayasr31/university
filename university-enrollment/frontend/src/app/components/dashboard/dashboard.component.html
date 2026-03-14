@@ -1,0 +1,53 @@
+<div class="page-container">
+  <h2>Dashboard</h2>
+
+  <div class="summary-grid">
+    <mat-card class="summary-card blue">
+      <mat-icon>school</mat-icon>
+      <div>
+        <div class="value">{{ totalCourses }}</div>
+        <div class="label">Total Courses</div>
+      </div>
+    </mat-card>
+    <mat-card class="summary-card green">
+      <mat-icon>people</mat-icon>
+      <div>
+        <div class="value">{{ totalEnrolled }}</div>
+        <div class="label">Total Enrollments</div>
+      </div>
+    </mat-card>
+    <mat-card class="summary-card purple">
+      <mat-icon>person</mat-icon>
+      <div>
+        <div class="value">{{ totalProfessors }}</div>
+        <div class="label">Professors</div>
+      </div>
+    </mat-card>
+    <mat-card class="summary-card orange">
+      <mat-icon>event_seat</mat-icon>
+      <div>
+        <div class="value">{{ totalCapacity - totalEnrolled }}</div>
+        <div class="label">Available Seats</div>
+      </div>
+    </mat-card>
+  </div>
+
+  <h3>Course Capacity Overview</h3>
+  <div class="course-stats">
+    <mat-card *ngFor="let s of stats" class="stat-card">
+      <div class="stat-header">
+        <div>
+          <div class="course-title">{{ s.title }}</div>
+          <div class="professor-name">{{ s.professorName }}</div>
+        </div>
+        <span class="pct-badge" [ngClass]="getProgressColor(s)">{{ getProgress(s) }}%</span>
+      </div>
+      <mat-progress-bar [mode]="'determinate'" [value]="getProgress(s)" [color]="getProgressColor(s)"></mat-progress-bar>
+      <div class="stat-footer">
+        <span>{{ s.enrolled }} enrolled</span>
+        <span>{{ s.available }} seats left</span>
+        <span>{{ s.capacity }} total</span>
+      </div>
+    </mat-card>
+  </div>
+</div>
